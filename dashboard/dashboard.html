@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Solusi AC Indonesia</title>
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <span class="logo">SAI</span>
+          <strong>Admin 1</strong>
+        </div>
+
+        <nav class="menu" id="menu">
+          <button class="item active" data-page="home">
+            <span class="icon">🏠</span> <span>Home</span>
+          </button>
+          <button class="item" data-page="inventory">
+            <span class="icon">📦</span> <span>Inventory</span>
+          </button>
+          <button class="item" data-page="transaksi">
+            <span class="icon">💳</span> <span>Transaksi</span>
+          </button>
+          <button class="item" data-page="voucher">
+            <span class="icon">🎟️</span> <span>Voucher</span>
+          </button>
+          <button class="item" data-page="history">
+            <span class="icon">🕓</span> <span>History</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <a class="link" href="../index.html" id="logout">Keluar</a>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="main">
+        <header class="topbar">
+          <button class="hamburger" id="hamburger" aria-label="Toggle Sidebar">
+            ☰
+          </button>
+          <h1 id="pageTitle">Home</h1>
+          <div class="top-actions">
+            <input
+              id="search"
+              class="search"
+              type="search"
+              placeholder="Search anything"
+            />
+            <div class="avatar">A</div>
+          </div>
+        </header>
+
+        <!-- Content -->
+        <section class="content">
+          <!-- =================== HOME =================== -->
+          <div class="page" id="page-home">
+            <!-- Greeting + quick stats -->
+            <div class="panel home-hero">
+              <h2 class="hello">Hello, <span id="adminName">Admin 1</span></h2>
+              <p class="role">Admin Gudang Pusat</p>
+
+              <div class="stats">
+                <button class="stat" type="button" data-go="transaksi">
+                  <span class="stat-label">Pre Order</span>
+                  <span class="badge">1</span>
+                </button>
+                <button class="stat" type="button" data-go="transaksi">
+                  <span class="stat-label">Pending</span>
+                  <span class="badge">4</span>
+                </button>
+                <button class="stat" type="button" data-go="transaksi">
+                  <span class="stat-label">Payment</span>
+                  <span class="badge">2</span>
+                </button>
+                <button class="stat" type="button" data-go="history">
+                  <span class="stat-label">All</span>
+                  <span class="badge">8</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Teknisi (search + sort + render dinamis) -->
+            <div class="panel">
+              <div class="tech-head">
+                <h3>Teknisi</h3>
+                <div class="tech-actions">
+                  <input
+                    id="techSearch"
+                    class="tech-search"
+                    type="search"
+                    placeholder="Cari teknisi (nama)..."
+                  />
+                  <select
+                    id="techSort"
+                    class="tech-sort"
+                    aria-label="Filter teknisi"
+                  >
+                    <option value="">Semua</option>
+                    <option value="teknisi">Teknisi</option>
+                    <option value="asisten">Asisten Teknisi</option>
+                    <option value="available">Available</option>
+                    <option value="onjob">On Job</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="techList" class="tech-list">
+                <!-- dirender via JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= INVENTORY (Excel-like) ================= -->
+          <div class="page hidden" id="page-inventory">
+            <div class="panel">
+              <div class="inv-head">
+                <h3>Inventory</h3>
+                <div class="inv-actions">
+                  <input
+                    id="invSearch"
+                    class="inv-search"
+                    type="search"
+                    placeholder="Cari barang (nama, qty, lokasi)..."
+                  />
+                  <span id="invCount" class="inv-count">0 item</span>
+                </div>
+              </div>
+
+              <div class="sheet">
+                <table
+                  class="sheet-table"
+                  id="invTable"
+                  role="table"
+                  aria-label="Tabel Inventory"
+                >
+                  <thead>
+                    <tr>
+                      <th>Nama Barang</th>
+                      <th>Jumlah Barang</th>
+                      <th>Qty Barang</th>
+                      <th>Lokasi Barang</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inventoryRows">
+                    <!-- diisi dari app.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= TRANSAKSI ================= -->
+          <div class="page hidden" id="page-transaksi">
+            <div class="panel">
+              <h3>Transaksi Terbaru</h3>
+              <ul class="list" id="trxList"></ul>
+            </div>
+          </div>
+
+          <!-- ================== VOUCHER ================== -->
+          <div class="page hidden" id="page-voucher">
+            <div class="panel">
+              <h3>Voucher</h3>
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Kode</th>
+                    <th>Diskon</th>
+                    <th>Masa Berlaku</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="voucherRows"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ================== HISTORY ================== -->
+          <div class="page hidden" id="page-history">
+            <div class="panel">
+              <h3>Riwayat Aktivitas</h3>
+              <ul class="timeline" id="historyList"></ul>
+            </div>
+          </div>
+
+          <!-- ============== TEKNISI DETAIL ================= -->
+          <div class="page hidden" id="page-tech">
+            <div class="panel tech-detail">
+              <div class="tech-detail-head">
+                <button
+                  class="back-btn"
+                  data-go="home"
+                  aria-label="Kembali ke Home"
+                >
+                  ← Kembali
+                </button>
+                <h3>Detail Teknisi</h3>
+              </div>
+
+              <div class="tech-hero">
+                <div class="avatar-lg" aria-hidden="true"></div>
+                <div>
+                  <div id="tdName" class="tech-name">-</div>
+                  <small id="tdRole" class="tech-role">-</small>
+                </div>
+                <span id="tdStatus" class="availability available"
+                  >Available</span
+                >
+              </div>
+
+              <div class="detail-grid">
+                <div>
+                  <div class="label">Nama</div>
+                  <div id="tdNamaValue" class="value">-</div>
+                </div>
+                <div>
+                  <div class="label">Tanggal Lahir</div>
+                  <div id="tdDob" class="value">-</div>
+                </div>
+                <div>
+                  <div class="label">Jabatan Sekarang</div>
+                  <div id="tdJabatan" class="value">-</div>
+                </div>
+              </div>
+
+              <!-- History Kerja: pakai grid kartu yang bisa diklik -->
+              <div class="panel history-panel">
+                <h3>History Kerja</h3>
+                <!-- kartu-kartu akan di-render di sini -->
+                <div id="tdHistory" class="history-grid"></div>
+              </div>
+
+              <!-- Modal detail history -->
+              <div id="historyModal" class="modal hidden" aria-hidden="true">
+                <div class="modal__backdrop"></div>
+                <div
+                  class="modal__dialog"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="hmTitle"
+                >
+                  <div class="modal__head">
+                    <h4 id="hmTitle">Detail Pekerjaan</h4>
+                    <button
+                      class="modal__close"
+                      id="hmClose"
+                      aria-label="Tutup"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                  <div class="modal__body">
+                    <div class="modal__row">
+                      <div class="label">Judul</div>
+                      <div id="hmJob" class="value">-</div>
+                    </div>
+                    <div class="modal__row">
+                      <div class="label">Tanggal</div>
+                      <div id="hmDate" class="value">-</div>
+                    </div>
+                    <div class="modal__row">
+                      <div class="label">Catatan</div>
+                      <div id="hmNote" class="value">-</div>
+                    </div>
+                  </div>
+                  <div class="modal__foot">
+                    <button class="btn" id="hmOk">Tutup</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- ============ /TEKNISI DETAIL ============ -->
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

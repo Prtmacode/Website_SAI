@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login • Solusi AC Indonesia</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="login-wrap">
+      <!-- LEFT -->
+      <section class="left">
+        <!-- Ganti src dengan logo perusahaan Anda -->
+        <img
+          class="brand-logo"
+          src="assets/Logo Ac.png"
+          alt="Solusi AC Indonesia"
+        />
+      </section>
+
+      <!-- RIGHT -->
+      <section class="right">
+        <div class="panel">
+          <header class="hero">
+            <h1>Hello Again!</h1>
+            <p class="sub">
+              Welcome Back to Admin<br />Panel Solusi AC Indonesia
+            </p>
+          </header>
+
+          <form id="loginForm" novalidate>
+            <div class="field">
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Email"
+                autocomplete="username"
+                required
+              />
+              <small class="error" data-for="email"></small>
+            </div>
+
+            <div class="field">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Password"
+                autocomplete="current-password"
+                required
+              />
+              <small class="error" data-for="password"></small>
+            </div>
+
+            <button class="btn" type="submit" id="loginBtn">Login</button>
+          </form>
+
+          <p id="formMsg" class="form-msg" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
