@@ -14,7 +14,7 @@
   </head>
   <body>
     <div class="layout">
-      <!-- Sidebar -->
+      <!-- Sidebar (fixed) -->
       <aside class="sidebar" id="sidebar">
         <div class="brand">
           <span class="logo">SAI</span>
@@ -25,15 +25,20 @@
           <button class="item active" data-page="home">
             <span class="icon">🏠</span> <span>Home</span>
           </button>
+
           <button class="item" data-page="inventory">
             <span class="icon">📦</span> <span>Inventory</span>
           </button>
+
+          <!-- Submenu transaksi akan diinject dinamis oleh app.js -->
           <button class="item" data-page="transaksi">
             <span class="icon">💳</span> <span>Transaksi</span>
           </button>
+
           <button class="item" data-page="voucher">
             <span class="icon">🎟️</span> <span>Voucher</span>
           </button>
+
           <button class="item" data-page="history">
             <span class="icon">🕓</span> <span>History</span>
           </button>
@@ -44,7 +49,7 @@
         </div>
       </aside>
 
-      <!-- Main -->
+      <!-- Main (scroll area) -->
       <main class="main">
         <header class="topbar">
           <button class="hamburger" id="hamburger" aria-label="Toggle Sidebar">
@@ -62,36 +67,33 @@
           </div>
         </header>
 
-        <!-- Content -->
         <section class="content">
           <!-- =================== HOME =================== -->
           <div class="page" id="page-home">
-            <!-- Greeting + quick stats -->
             <div class="panel home-hero">
               <h2 class="hello">Hello, <span id="adminName">Admin 1</span></h2>
               <p class="role">Admin Gudang Pusat</p>
-
               <div class="stats">
                 <button class="stat" type="button" data-go="transaksi">
-                  <span class="stat-label">Pre Order</span>
-                  <span class="badge">1</span>
+                  <span class="stat-label">Pre Order</span
+                  ><span class="badge">1</span>
                 </button>
                 <button class="stat" type="button" data-go="transaksi">
-                  <span class="stat-label">Pending</span>
-                  <span class="badge">4</span>
+                  <span class="stat-label">Pending</span
+                  ><span class="badge">4</span>
                 </button>
                 <button class="stat" type="button" data-go="transaksi">
-                  <span class="stat-label">Payment</span>
-                  <span class="badge">2</span>
+                  <span class="stat-label">Payment</span
+                  ><span class="badge">2</span>
                 </button>
                 <button class="stat" type="button" data-go="history">
-                  <span class="stat-label">All</span>
-                  <span class="badge">8</span>
+                  <span class="stat-label">All</span
+                  ><span class="badge">8</span>
                 </button>
               </div>
             </div>
 
-            <!-- Teknisi (search + sort + render dinamis) -->
+            <!-- Teknisi -->
             <div class="panel">
               <div class="tech-head">
                 <h3>Teknisi</h3>
@@ -113,21 +115,24 @@
                     <option value="available">Available</option>
                     <option value="onjob">On Job</option>
                   </select>
+                  <button id="btnAddTech" class="btn-primary" type="button">
+                    + Tambah
+                  </button>
                 </div>
               </div>
-
-              <div id="techList" class="tech-list">
-                <!-- dirender via JS -->
-              </div>
+              <div id="techList" class="tech-list"></div>
             </div>
           </div>
 
-          <!-- ================= INVENTORY (Excel-like) ================= -->
+          <!-- ================= INVENTORY ================= -->
           <div class="page hidden" id="page-inventory">
             <div class="panel">
               <div class="inv-head">
                 <h3>Inventory</h3>
                 <div class="inv-actions">
+                  <button id="btnInvAdd" class="btn-primary" type="button">
+                    + Tambah Barang
+                  </button>
                   <input
                     id="invSearch"
                     class="inv-search"
@@ -153,9 +158,7 @@
                       <th>Lokasi Barang</th>
                     </tr>
                   </thead>
-                  <tbody id="inventoryRows">
-                    <!-- diisi dari app.js -->
-                  </tbody>
+                  <tbody id="inventoryRows"></tbody>
                 </table>
               </div>
             </div>
@@ -169,48 +172,358 @@
             </div>
           </div>
 
+          <!-- ============== TRX HISTORY (dummy) ================= -->
+          <div class="page hidden" id="page-trx-history">
+            <div class="panel">
+              <h3>History Transaksi</h3>
+              <ul class="list">
+                <li>#TRX-1018 • Refund sebagian • 2025-10-09</li>
+                <li>#TRX-1017 • Penyesuaian pembayaran • 2025-10-08</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- ============== TRX DELETE (dummy) ================= -->
+          <div class="page hidden" id="page-trx-delete">
+            <div class="panel">
+              <h3>Penghapusan Transaksi</h3>
+              <p>Daftar permintaan/pencatatan penghapusan transaksi.</p>
+              <ul class="list">
+                <li>#TRX-1016 • Diajukan hapus (duplikasi) • 2025-10-07</li>
+              </ul>
+            </div>
+          </div>
+
           <!-- ================== VOUCHER ================== -->
           <div class="page hidden" id="page-voucher">
             <div class="panel">
-              <h3>Voucher</h3>
-              <table class="table">
-                <thead>
-                  <tr>
-                    <th>Kode</th>
-                    <th>Diskon</th>
-                    <th>Masa Berlaku</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody id="voucherRows"></tbody>
-              </table>
+              <div class="inv-head">
+                <h3>Voucher</h3>
+                <div class="inv-actions">
+                  <button id="btnAddVoucher" class="back-btn" type="button">
+                    + Tambah Voucher
+                  </button>
+                </div>
+              </div>
+
+              <div class="detail-grid" style="grid-template-columns: 1.2fr 1fr">
+                <!-- Kiri: daftar -->
+                <div>
+                  <div class="sheet" style="margin-bottom: 12px">
+                    <table class="sheet-table" aria-label="Daftar Voucher">
+                      <thead>
+                        <tr>
+                          <th>Kode</th>
+                          <th>Diskon</th>
+                          <th>Berlaku s/d</th>
+                          <th>Status</th>
+                          <th>Aksi</th>
+                        </tr>
+                      </thead>
+                      <tbody id="voucherRows"></tbody>
+                    </table>
+                  </div>
+                  <small id="voucherCount" class="inv-count">0 voucher</small>
+                </div>
+
+                <!-- Kanan -->
+                <div id="voucherRight" class="hidden">
+                  <!-- DETAIL -->
+                  <div class="panel hidden" id="voucherDetailPanel">
+                    <div class="panel-head">
+                      <h3>Detail Voucher</h3>
+                      <button
+                        id="btnDeleteVoucher"
+                        class="btn btn-danger icon-only"
+                        type="button"
+                        aria-label="Hapus voucher"
+                      >
+                        🗑
+                      </button>
+                    </div>
+                    <div class="detail-grid" style="grid-template-columns: 1fr">
+                      <div>
+                        <div class="label">Kode</div>
+                        <div id="vDetailKode" class="value">-</div>
+                      </div>
+                      <div>
+                        <div class="label">Diskon</div>
+                        <div id="vDetailDiskon" class="value">-</div>
+                      </div>
+                      <div>
+                        <div class="label">Status</div>
+                        <div id="vDetailStatus" class="value">-</div>
+                      </div>
+                      <div>
+                        <div class="label">Berlaku s/d</div>
+                        <div class="value">
+                          <span id="vDetailExpText">-</span>
+                        </div>
+                      </div>
+
+                      <div class="panel" style="margin: 0">
+                        <h4 style="margin: 0 0 8px">Edit Waktu Voucher</h4>
+                        <div
+                          style="
+                            display: flex;
+                            gap: 8px;
+                            align-items: center;
+                            flex-wrap: wrap;
+                          "
+                        >
+                          <input
+                            type="datetime-local"
+                            id="vEditTime"
+                            class="tech-search"
+                            style="min-width: 220px"
+                          />
+                          <button
+                            id="btnSaveTime"
+                            class="back-btn"
+                            type="button"
+                          >
+                            Simpan
+                          </button>
+                          <button
+                            id="btnCancelTime"
+                            class="back-btn"
+                            type="button"
+                          >
+                            Batal
+                          </button>
+                        </div>
+                        <small id="vTimeMsg" class="inv-count"></small>
+                      </div>
+
+                      <div>
+                        <div class="label">Deskripsi</div>
+                        <div id="vDetailDesc" class="value">-</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- TAMBAH -->
+                  <div class="panel hidden" id="voucherAddPanel">
+                    <h3>Tambah Voucher</h3>
+                    <form id="voucherAddForm">
+                      <div
+                        class="detail-grid"
+                        style="grid-template-columns: 1fr"
+                      >
+                        <label>
+                          <div class="label">Kode</div>
+                          <input
+                            id="addKode"
+                            type="text"
+                            class="tech-search"
+                            placeholder="Contoh: HEMAT10"
+                            required
+                          />
+                        </label>
+                        <label>
+                          <div class="label">Diskon</div>
+                          <div style="display: flex; gap: 8px">
+                            <input
+                              id="addDiskon"
+                              type="number"
+                              min="1"
+                              class="tech-search"
+                              placeholder="10"
+                              required
+                            />
+                            <select id="addDiskonType" class="tech-sort">
+                              <option value="percent">%</option>
+                              <option value="nominal">Rp</option>
+                            </select>
+                          </div>
+                        </label>
+                        <label>
+                          <div class="label">Berlaku s/d</div>
+                          <input
+                            id="addExpired"
+                            type="datetime-local"
+                            class="tech-search"
+                            required
+                          />
+                        </label>
+                        <label>
+                          <div class="label">Kuota (opsional)</div>
+                          <input
+                            id="addQuota"
+                            type="number"
+                            min="0"
+                            class="tech-search"
+                            placeholder="Mis. 100"
+                          />
+                        </label>
+                        <label>
+                          <div class="label">Deskripsi</div>
+                          <textarea
+                            id="addDesc"
+                            rows="3"
+                            class="tech-search"
+                            placeholder="Keterangan voucher"
+                          ></textarea>
+                        </label>
+
+                        <div style="display: flex; gap: 8px; margin-top: 4px">
+                          <button
+                            class="back-btn"
+                            id="btnCreateVoucher"
+                            type="submit"
+                          >
+                            Simpan
+                          </button>
+                          <button
+                            class="back-btn"
+                            id="btnCancelAdd"
+                            type="button"
+                          >
+                            Batal
+                          </button>
+                        </div>
+                        <small id="vAddMsg" class="inv-count"></small>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+                <!-- /Kanan -->
+              </div>
+              <!-- /voucher grid -->
+            </div>
+          </div>
+
+          <!-- Modal Konfirmasi Hapus Voucher -->
+          <div id="modalDelete" class="modal hidden" aria-hidden="true">
+            <div class="modal__backdrop" data-close="true"></div>
+            <div
+              class="modal__dialog"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="mdTitle"
+            >
+              <div class="modal__head">
+                <h4 id="mdTitle">Hapus Voucher</h4>
+                <button
+                  class="modal__close"
+                  data-close="true"
+                  aria-label="Tutup"
+                >
+                  ✕
+                </button>
+              </div>
+              <div class="modal__body">
+                <p>Yakin menghapus voucher <strong id="mdCode">-</strong>?</p>
+              </div>
+              <div class="modal__foot">
+                <button class="btn" data-close="true">Batal</button>
+                <button class="btn btn-danger" id="mdConfirm">Ya, Hapus</button>
+              </div>
             </div>
           </div>
 
           <!-- ================== HISTORY ================== -->
           <div class="page hidden" id="page-history">
             <div class="panel">
-              <h3>Riwayat Aktivitas</h3>
-              <ul class="timeline" id="historyList"></ul>
+              <div class="fs-head">
+                <h3 style="margin: 0">History</h3>
+                <div class="fs-actions">
+                  <button
+                    id="fsUp"
+                    class="back-btn"
+                    type="button"
+                    title="Naik satu tingkat"
+                  >
+                    ⬆ Atas
+                  </button>
+                  <div id="fsBreadcrumb" class="fs-breadcrumb"></div>
+                </div>
+              </div>
+
+              <div
+                class="fs-grid"
+                id="fsGrid"
+                aria-label="History sebagai folder"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Modal preview file History -->
+          <div id="fsPreview" class="modal hidden" aria-hidden="true">
+            <div class="modal__backdrop" data-close="true"></div>
+            <div
+              class="modal__dialog"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="fsPrevTitle"
+            >
+              <div class="modal__head">
+                <h4 id="fsPrevTitle">Detail</h4>
+                <button
+                  class="modal__close"
+                  data-close="true"
+                  aria-label="Tutup"
+                >
+                  ✕
+                </button>
+              </div>
+              <div class="modal__body">
+                <div class="modal__row">
+                  <div class="label">Nama</div>
+                  <div id="fsPrevName" class="value">-</div>
+                </div>
+                <div class="modal__row">
+                  <div class="label">Waktu</div>
+                  <div id="fsPrevTime" class="value">-</div>
+                </div>
+                <div class="modal__row">
+                  <div class="label">Deskripsi</div>
+                  <div id="fsPrevDesc" class="value">-</div>
+                </div>
+              </div>
+              <div class="modal__foot">
+                <button class="btn" data-close="true">Tutup</button>
+              </div>
             </div>
           </div>
 
           <!-- ============== TEKNISI DETAIL ================= -->
           <div class="page hidden" id="page-tech">
             <div class="panel tech-detail">
-              <div class="tech-detail-head">
-                <button
-                  class="back-btn"
-                  data-go="home"
-                  aria-label="Kembali ke Home"
-                >
-                  ← Kembali
+              <div
+                class="tech-detail-head"
+                style="
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  gap: 12px;
+                  margin-bottom: 10px;
+                "
+              >
+                <div style="display: flex; align-items: center; gap: 12px">
+                  <button
+                    class="back-btn"
+                    data-go="home"
+                    aria-label="Kembali ke Home"
+                  >
+                    ← Kembali
+                  </button>
+                  <h3 style="margin: 0">Detail Teknisi</h3>
+                </div>
+                <button class="btn-primary" id="btnEditTech" type="button">
+                  Update
                 </button>
-                <h3>Detail Teknisi</h3>
               </div>
 
               <div class="tech-hero">
-                <div class="avatar-lg" aria-hidden="true"></div>
+                <!-- 🔧 penting: id ini dipakai app.js untuk set foto -->
+                <img
+                  id="tdPhoto"
+                  class="avatar-lg"
+                  alt="Foto teknisi"
+                  src="assets/tech/default-avatar.png"
+                />
+
                 <div>
                   <div id="tdName" class="tech-name">-</div>
                   <small id="tdRole" class="tech-role">-</small>
@@ -235,14 +548,11 @@
                 </div>
               </div>
 
-              <!-- History Kerja: pakai grid kartu yang bisa diklik -->
               <div class="panel history-panel">
                 <h3>History Kerja</h3>
-                <!-- kartu-kartu akan di-render di sini -->
                 <div id="tdHistory" class="history-grid"></div>
               </div>
 
-              <!-- Modal detail history -->
               <div id="historyModal" class="modal hidden" aria-hidden="true">
                 <div class="modal__backdrop"></div>
                 <div
@@ -283,8 +593,358 @@
             </div>
           </div>
           <!-- ============ /TEKNISI DETAIL ============ -->
+
+          <!-- ============== TAMBAH TEKNISI ================= -->
+          <div class="page hidden" id="page-tech-add">
+            <div class="panel add-tech">
+              <div class="add-tech-head">
+                <button class="back-btn" id="addTechBack" type="button">
+                  ← Kembali
+                </button>
+                <h3 style="margin: 0">Tambah Teknisi</h3>
+              </div>
+
+              <div class="add-tech-grid">
+                <!-- Kiri: form data -->
+                <form id="addTechForm">
+                  <div class="form-grid">
+                    <label>
+                      <div class="label">Nama Teknisi</div>
+                      <input
+                        id="atNama"
+                        type="text"
+                        placeholder="Nama lengkap"
+                        required
+                      />
+                    </label>
+
+                    <label>
+                      <div class="label">Tanggal Lahir</div>
+                      <input id="atDob" type="date" required />
+                    </label>
+
+                    <label>
+                      <div class="label">Jabatan</div>
+                      <input
+                        id="atJabatan"
+                        type="text"
+                        placeholder="Mis. Teknisi / Asisten Teknisi"
+                        required
+                      />
+                    </label>
+
+                    <label>
+                      <div class="label">Pendidikan Terakhir</div>
+                      <input
+                        id="atEdu"
+                        type="text"
+                        placeholder="Mis. SMK, D3, S1"
+                      />
+                    </label>
+
+                    <!-- Tempat Asal -->
+                    <label style="grid-column: 1 / -1">
+                      <div class="label">Tempat Asal (Kota/Kab)</div>
+                      <input
+                        id="atAsal"
+                        type="text"
+                        placeholder="Mis. Bandung"
+                      />
+                    </label>
+                    <label style="grid-column: 1 / -1">
+                      <div class="label">Alamat Tempat Asal</div>
+                      <textarea
+                        id="atAlamatAsal"
+                        placeholder="Nama jalan, RT/RW, kel/desa, kec, kode pos"
+                      ></textarea>
+                    </label>
+
+                    <!-- Domisili -->
+                    <div
+                      style="
+                        grid-column: 1 / -1;
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                      "
+                    >
+                      <div class="label" style="margin: 0">
+                        Tempat Tinggal (Domisili)
+                      </div>
+                      <button class="back-btn" id="atCopyDom" type="button">
+                        Sama dengan Tempat Asal
+                      </button>
+                    </div>
+                    <label style="grid-column: 1 / -1">
+                      <div class="label">Domisili – Kota/Kabupaten</div>
+                      <input
+                        id="atDomisili"
+                        type="text"
+                        placeholder="Mis. Jakarta"
+                      />
+                    </label>
+                    <label style="grid-column: 1 / -1">
+                      <div class="label">Alamat Domisili</div>
+                      <textarea
+                        id="atAlamatDom"
+                        placeholder="Nama jalan, RT/RW, kel/desa, kec, kode pos"
+                      ></textarea>
+                    </label>
+
+                    <div class="form-actions" style="grid-column: 1 / -1">
+                      <button class="btn-primary" type="submit">Simpan</button>
+                      <button class="back-btn" id="atCancel" type="button">
+                        Batal
+                      </button>
+                    </div>
+                  </div>
+                </form>
+
+                <!-- Kanan: upload foto -->
+                <div>
+                  <div class="label" style="margin-bottom: 8px">Foto</div>
+                  <div class="photo-uploader">
+                    <img id="atPreview" alt="Preview Foto" />
+                    <div>
+                      <input id="atFoto" type="file" accept="image/*" />
+                      <div class="note">
+                        Unggah foto wajah (JPG/PNG). Opsional.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- ============ /TAMBAH TEKNISI ============ -->
         </section>
       </main>
+    </div>
+
+    <!-- Trigger (opsional, taruh di panel Transaksi) -->
+    <button id="btnTrxNew" class="btn-primary">+ Transaksi Baru</button>
+
+    <!-- ===== Modal: Transaksi Baru ===== -->
+    <div class="modal hidden" id="trxNewModal" aria-hidden="true">
+      <div class="modal__backdrop" data-close="true"></div>
+      <div class="modal__dialog">
+        <div class="modal__head">
+          <strong>INVOICE</strong>
+          <div>
+            <button
+              class="modal__close icon-only"
+              id="trxNewClose"
+              aria-label="Tutup"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <div class="modal__body">
+          <!-- Header kiri/kanan -->
+          <div class="detail-grid" style="grid-template-columns: 1fr 1fr">
+            <!-- KIRI -->
+            <div class="panel" style="margin: 0">
+              <div class="form-grid" style="grid-template-columns: 140px 1fr">
+                <label
+                  ><div class="label">NAMA USER</div>
+                  <input type="text" id="t_user" placeholder="Nama pelanggan"
+                /></label>
+                <label
+                  ><div class="label">MARKETING</div>
+                  <input
+                    type="text"
+                    id="t_marketing"
+                    placeholder="Nama marketing"
+                /></label>
+                <label
+                  ><div class="label">NO HP</div>
+                  <input type="text" id="t_hp" placeholder="08xxxxxxxxxx"
+                /></label>
+                <label style="grid-column: 1 / -1"
+                  ><div class="label">ALAMAT</div>
+                  <textarea
+                    id="t_alamat"
+                    rows="2"
+                    placeholder="Alamat lengkap"
+                  ></textarea>
+                </label>
+              </div>
+            </div>
+
+            <!-- KANAN -->
+            <div class="panel" style="margin: 0">
+              <div class="form-grid" style="grid-template-columns: 140px 1fr">
+                <label
+                  ><div class="label">TRANSFER</div>
+                  <select id="t_bank">
+                    <option value="BCA">BCA</option>
+                    <option value="BRI">BRI</option>
+                    <option value="BNI">BNI</option>
+                    <option value="Mandiri">Mandiri</option>
+                  </select>
+                </label>
+                <label
+                  ><div class="label">TANGGAL</div>
+                  <input type="date" id="t_tanggal"
+                /></label>
+                <label
+                  ><div class="label">NO INV</div>
+                  <input
+                    type="text"
+                    id="t_noinv"
+                    placeholder="SA/TR/xx/xx/xxxx"
+                /></label>
+                <label
+                  ><div class="label">JANJI TEMU</div>
+                  <input type="time" id="t_jam" value="09:00"
+                /></label>
+                <label
+                  ><div class="label">NAMA TEKNISI</div>
+                  <input type="text" id="t_teknisi" placeholder="ahmad; rafa"
+                /></label>
+                <label
+                  ><div class="label">AST. TEKNISI</div>
+                  <input type="text" id="t_asisten" placeholder="adeb"
+                /></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabel Item -->
+          <div class="sheet">
+            <table class="sheet-table" id="trxItemsTable">
+              <thead>
+                <tr>
+                  <th style="width: 55%">NAMA BARANG / JASA</th>
+                  <th style="width: 10%">QTY</th>
+                  <th style="width: 15%">HARGA</th>
+                  <th style="width: 15%">TOTAL</th>
+                  <th style="width: 5%; text-align: center">—</th>
+                </tr>
+              </thead>
+              <tbody id="trxItemsBody"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="5">
+                    <button type="button" class="back-btn" id="trxAddRow">
+                      + Tambah Baris
+                    </button>
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <!-- Ringkasan -->
+          <div class="detail-grid" style="grid-template-columns: 1fr 340px">
+            <div
+              class="panel"
+              style="
+                margin: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <strong style="font-size: 18px">Garansi 1 bulan</strong>
+            </div>
+            <div class="panel" style="margin: 0">
+              <div class="form-grid" style="grid-template-columns: 1fr 1fr">
+                <div class="label">TOTAL</div>
+                <div id="t_total" class="value">Rp 0</div>
+                <label
+                  ><div class="label">DISKON</div>
+                  <input
+                    type="number"
+                    id="t_diskon"
+                    min="0"
+                    value="0"
+                    placeholder="0"
+                  />
+                  <div class="hint">Nominal rupiah</div></label
+                >
+                <div></div>
+                <div class="label">GRAND TOTAL</div>
+                <div id="t_grand" class="value" style="font-weight: 800">
+                  Rp 0
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal__foot">
+          <button class="modal__close" data-close="true">Batal</button>
+          <button id="trxNewSave" class="btn-primary" style="margin-left: 8px">
+            Simpan
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Tambah Barang Inventory -->
+    <div id="invAddModal" class="modal hidden" aria-hidden="true">
+      <div class="modal__backdrop" data-close="true"></div>
+      <div
+        class="modal__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="invAddTitle"
+      >
+        <div class="modal__head">
+          <strong id="invAddTitle">Tambah Barang</strong>
+          <button id="invAddClose" class="modal__close" aria-label="Tutup">
+            ✕
+          </button>
+        </div>
+        <form id="invAddForm">
+          <div class="modal__body">
+            <div class="trx-field">
+              <label>Nama Barang</label>
+              <input
+                id="iaNama"
+                type="text"
+                placeholder="Contoh: Thermistor"
+                required
+              />
+            </div>
+            <div class="trx-field">
+              <label>Jumlah</label>
+              <input
+                id="iaJumlah"
+                type="number"
+                min="0"
+                placeholder="0"
+                required
+              />
+            </div>
+            <div class="trx-field">
+              <label>Qty</label>
+              <input
+                id="iaQty"
+                type="text"
+                placeholder="Pcs / Unit / Meter"
+                required
+              />
+            </div>
+            <div class="trx-field">
+              <label>Lokasi</label>
+              <input
+                id="iaLokasi"
+                type="text"
+                placeholder="Gudang Pusat"
+                required
+              />
+            </div>
+          </div>
+          <div class="modal__foot">
+            <button type="button" class="btn" data-close="true">Batal</button>
+            <button type="submit" class="btn-primary">Simpan</button>
+          </div>
+        </form>
+      </div>
     </div>
 
     <script src="app.js"></script>
